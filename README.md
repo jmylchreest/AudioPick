@@ -11,6 +11,46 @@ Since it's now possible to store/remember a preferred audio output device **per 
 
 Check the [**FAQ**](./FAQ.md) and the [**ChangeLog**](./CHANGELOG.md) for more information.
 
+## Development
+
+### Building
+AudioPick is a pure JavaScript extension with no build step required. The extension source is located in the `extension/` directory and can be loaded directly into a Chromium-based browser.
+
+### Testing Locally
+
+#### Chrome / Chromium
+1. Open `chrome://extensions/` in your browser
+2. Enable **Developer mode** (toggle in top-right corner)
+3. Click **Load unpacked**
+4. Select the `extension/` directory from this repository
+5. The extension icon should appear in your toolbar
+
+#### Vivaldi
+1. Open `vivaldi://extensions/` in your browser
+2. Enable **Developer mode** (toggle in top-right corner)
+3. Click **Load unpacked**
+4. Select the `extension/` directory from this repository
+5. When first opening the popup, grant microphone permission when prompted (required for device enumeration)
+
+#### Edge
+1. Open `edge://extensions/` in your browser
+2. Enable **Developer mode** (toggle in left sidebar)
+3. Click **Load unpacked**
+4. Select the `extension/` directory from this repository
+
+### Testing Changes
+After making changes to the extension code:
+1. Go to the extensions page (`chrome://extensions/`, `vivaldi://extensions/`, etc.)
+2. Click the **Reload** button (circular arrow) on the AudioPick extension card
+3. Reload any tabs where you want to test the extension
+
+### Debugging
+- Enable debug mode by checking the **Debug** checkbox in the extension popup
+- Open Developer Tools (F12) to view console logs prefixed with `APV3-`
+- For popup debugging: right-click the extension icon → **Inspect popup**
+- For content script debugging: check the page's console for `APV3-content.js` logs
+- For service worker debugging: click "service worker" link on the extensions page
+
 ## Free/Libre Open Source
 We publish this/our software as **Free/Libre Open Source** licensed under [**GPL-3.0**](https://www.gnu.org/licenses/gpl-3.0.en.html#license-text) to ensure that you have and continue to have the following four fundamental freedoms:
 > - the freedom to use the software for any purpose,
