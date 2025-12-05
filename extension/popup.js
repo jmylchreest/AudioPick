@@ -404,6 +404,17 @@ async function init() {
 	// Set our extensions microphone access permissions so we (the popup)
 	// can access non-default audio devices when we list them.
 	await setMicAccess("*://" + chrome.runtime.id + "/*", "allow");
+	// Request microphone access via getUserMedia as a fallback for browsers
+	// that don't fully support contentSettings (e.g., Vivaldi).
+	// This ensures enumerateDevices() returns device labels.
+	try {
+		const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+		// Stop all tracks immediately - we only needed the permission grant
+		stream.getTracks().forEach(track => track.stop());
+	} catch (e) {
+		// Permission denied or no microphone - we'll still try to enumerate
+		debugMessage("getUserMedia fallback failed:", e.message);
+	}
 	// Get the current list of audio devices.
 	const deviceList = await navigator.mediaDevices.enumerateDevices();
 	// Build the popup's device table.
